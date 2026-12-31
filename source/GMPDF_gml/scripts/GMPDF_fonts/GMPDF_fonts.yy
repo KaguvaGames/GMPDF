@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMPDF_fonts",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMPDF_fonts",
+  "parent":{"name":"GMPDF","path":"folders/GMPDF.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

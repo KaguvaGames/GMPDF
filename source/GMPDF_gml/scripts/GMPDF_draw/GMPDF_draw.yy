@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMPDF_draw",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMPDF_draw",
+  "parent":{"name":"GMPDF","path":"folders/GMPDF.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

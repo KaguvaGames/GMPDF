@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMPDF_reader",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMPDF_reader",
+  "parent":{"name":"GMPDF","path":"folders/GMPDF.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

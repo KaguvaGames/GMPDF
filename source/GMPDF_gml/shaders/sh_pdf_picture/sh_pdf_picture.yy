@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_pdf_picture",
+  "name":"sh_pdf_picture",
+  "parent":{"name":"GMPDF","path":"folders/GMPDF.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

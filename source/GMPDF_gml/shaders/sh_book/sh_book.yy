@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_book",
+  "name":"sh_book",
+  "parent":{"name":"Shaders","path":"folders/Demo/Shaders.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

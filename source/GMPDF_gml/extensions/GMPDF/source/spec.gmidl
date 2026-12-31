@@ -1,0 +1,59 @@
+[gml_api]
+module GMPDF;
+
+// GMPDF's reader: shows PDF files with PDFium, the reader inside Chrome. Making PDF files needs none of this: that is pure GML.
+//
+// Games use the functions of the script GMPDF_reader: pdf_open, pdf_render, pdf_search... These are the ones behind them.
+// Pages count from 0 here. Places are in points from the top left corner of the page as it is seen.
+
+// The version of PDFium, or "" when its library isn't there
+[global, bind = typed_gml]
+function __pdf_native_version() : string;
+
+// Only browsers need it: fetches PDFium from this folder of the included files. Gives the state
+[global, bind = typed_gml]
+function __pdf_native_start(folder : string) : real;
+
+// 0 not started, 1 on its way, 2 ready, -1 PDFium isn't there
+[global, bind = typed_gml]
+function __pdf_native_state() : real;
+
+// A handle (> 0), or -1 no library, -2 not a PDF, -3 a password is needed or wrong, -4 a protection that PDFium doesn't know, -5 other
+[global, bind = typed_gml]
+function __pdf_native_open([type_hint = buffer] file : gmval, bytes : real, password : string) : real;
+
+[global, bind = typed_gml]
+function __pdf_native_close(document : real) : real;
+
+[global, bind = typed_gml]
+function __pdf_native_pages(document : real) : real;
+
+// "[width, height]" as JSON, like all the texts below. "" for a page that isn't there
+[global, bind = typed_gml]
+function __pdf_native_size(document : real, page : real) : string;
+
+// Writes width * height * 4 bytes (RGBA) into the buffer. paper: the colour behind it as 0xBBGGRR
+[global, bind = typed_gml]
+function __pdf_native_render(document : real, page : real, width : real, height : real, paper : real, [type_hint = buffer] pixels : gmval, bytes : real) : real;
+
+[global, bind = typed_gml]
+function __pdf_native_text(document : real, page : real) : string;
+
+// flags: 1 capital letters count, 2 whole words. [[x, y, width, height, x, y...], ...]: the places of each hit
+[global, bind = typed_gml]
+function __pdf_native_search(document : real, page : real, words : string, flags : real) : string;
+
+// [[x, y, width, height, address or page], ...]
+[global, bind = typed_gml]
+function __pdf_native_links(document : real, page : real) : string;
+
+// [[level, title, page], ...]
+[global, bind = typed_gml]
+function __pdf_native_marks(document : real) : string;
+
+// { title, author, subject, keywords, creator, producer }
+[global, bind = typed_gml]
+function __pdf_native_info(document : real) : string;
+
+[global, finish_fn, bind = typed_gml]
+function __pdf_native_end() : unit;
