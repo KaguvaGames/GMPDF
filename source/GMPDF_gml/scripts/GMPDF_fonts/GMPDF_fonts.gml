@@ -431,7 +431,7 @@ function __pdf_font_part(_f) {
 		_k = min(_to, _glyf.size) - _at;
 		if (_k <= 0) continue;
 		if (_place + _k + 4 > buffer_get_size(_new)) buffer_resize(_new, (_place + _k + 4) * 2);
-		buffer_copy(_b, _glyf.at + _at, _k, _new, _place);
+		__pdf_copy(_b, _glyf.at + _at, _k, _new, _place);
 		_place += _k;
 		while (_place mod 4 != 0) {
 			buffer_poke(_new, _place, buffer_u8, 0);
@@ -463,7 +463,7 @@ function __pdf_font_part(_f) {
 	__pdf_put16(_out, 10, (_k - _p) * 16);
 	for (i = 0; i < _k; i++) {
 		_d = _tables[i];
-		buffer_copy(_d.from, _d.at, _d.size, _out, _at + _d.to);
+		__pdf_copy(_d.from, _d.at, _d.size, _out, _at + _d.to);
 		if (_d.tag == "head") {
 			__pdf_put32(_out, _at + _d.to + 8, 0);
 			__pdf_put16(_out, _at + _d.to + 50, 1);         // loca has 4 bytes for each glyph now
@@ -479,6 +479,19 @@ function __pdf_font_part(_f) {
 	buffer_delete(_new);
 	buffer_delete(_index);
 	return _out;
+}
+
+/// buffer_copy for a small part of a large buffer. In a browser buffer_copy goes on to the end of the source, whatever size it is given: that is
+/// slow, and it writes over what is behind the copied part
+function __pdf_copy(_from, _at, _size, _to, _where) {
+	if (os_browser == browser_not_a_browser) {
+		buffer_copy(_from, _at, _size, _to, _where);
+		return;
+	}
+	_size = min(_size, buffer_get_size(_from) - _at, buffer_get_size(_to) - _where);
+	var i, _fours = _size - _size mod 4;
+	for (i = 0; i < _fours; i += 4) buffer_poke(_to, _where + i, buffer_u32, buffer_peek(_from, _at + i, buffer_u32));
+	for (; i < _size; i++) buffer_poke(_to, _where + i, buffer_u8, buffer_peek(_from, _at + i, buffer_u8));
 }
 
 function __pdf_put16(_b, _at, _v) {

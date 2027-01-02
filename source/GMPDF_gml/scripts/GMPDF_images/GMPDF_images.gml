@@ -163,7 +163,7 @@ function __pdf_image_png(_doc, _b, _n) {
 		}
 		else if (_tag == "IDAT" && _l > 0) {
 			if (_used + _l > buffer_get_size(_data)) buffer_resize(_data, (_used + _l) * 2);
-			buffer_copy(_b, _at + 8, _l, _data, _used);
+			__pdf_copy(_b, _at + 8, _l, _data, _used);
 			_used += _l;
 		}
 		else if (_tag == "IEND") break;
@@ -228,7 +228,7 @@ function __pdf_png_open(_data, _w, _h, _bits, _parts) {
 		_f = buffer_peek(_in, _i, buffer_u8);
 		_i++;
 		if (_f == 0) {
-			buffer_copy(_in, _i, _row, _out, _o);
+			__pdf_copy(_in, _i, _row, _out, _o);
 			continue;
 		}
 		for (_x = 0; _x < _row; _x++) {
